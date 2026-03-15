@@ -20,19 +20,22 @@ pipeline {
             steps {
                 sh 'git --version'
                 sh 'mvn --version'
-                sh 'mvn clean test' // Example for a Maven project
+                // Use -f to point to the pom.xml in the subfolder
+                sh 'mvn -f docker-demo/pom.xml clean test' 
             }
         }
 
         stage('Build and Package') {
             steps {
-                sh 'mvn clean package -DskipTests'
+                // Again, point Maven to the correct folder
+                sh 'mvn -f docker-demo/pom.xml clean package -DskipTests'
             }
         }
 
         stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                // Update the path to include the docker-demo folder
+                archiveArtifacts artifacts: 'docker-demo/target/*.jar', fingerprint: true
             }
         }
     }
@@ -49,4 +52,3 @@ pipeline {
         }
     }
 }
-
